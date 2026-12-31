@@ -21,7 +21,7 @@ const guest = (() => { try { return new URLSearchParams(location.hash.slice(1)).
 if (guest) { document.body.classList.add('has-guest'); $$('.guest').forEach(e => e.textContent = guest); if (guest.length > 20) $('.env-to').classList.add('long'); }
 
 /* ---- background music: starts when the envelope is opened, the round button turns it off and on ---- */
-const music = new Audio('music.mp3'), sound = $('#sound');
+const music = new Audio('music.mp3?v=2'), sound = $('#sound');
 music.loop = true; music.preload = 'auto'; music.volume = .7;
 let musicOn = false;
 function setMusic(on) {
