@@ -1,4 +1,4 @@
-/* Page behaviour: envelope, guest name, three-sided couple card, countdown, sounds. */
+/* Page behaviour: envelope, guest name, three-sided couple card, countdown, music. */
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,33 +20,16 @@ const base = location.href.split('#')[0];
 const guest = (() => { try { return new URLSearchParams(location.hash.slice(1)).get('to')?.trim().slice(0, 60); } catch { return ''; } })();
 if (guest) { document.body.classList.add('has-guest'); $$('.guest').forEach(e => e.textContent = guest); if (guest.length > 20) $('.env-to').classList.add('long'); }
 
-/* ---- sounds made in the browser: temple bell and dhol ---- */
-const SOUND = false; // change to true to bring back the sounds and the speaker button
-let ac, muted = false;
-const audio = () => { if (!SOUND) return false; try { ac ??= new (window.AudioContext || webkitAudioContext)(); ac.resume(); } catch {} return !muted && ac; };
-function bell(f = 620, vol = .16) {
-  const c = audio(); if (!c) return;
-  [[1, 1, 3.2], [2.01, .5, 2.2], [2.99, .32, 1.5], [4.17, .2, .9], [5.43, .12, .5]].forEach(([m, a, d]) => {
-    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
-    o.frequency.value = f * m; g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(vol * a, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + d);
-    o.connect(g).connect(c.destination); o.start(t); o.stop(t + d);
-  });
+/* ---- background music: starts when the envelope is opened, the round button turns it off and on ---- */
+const music = new Audio('music.mp3'), sound = $('#sound');
+music.loop = true; music.preload = 'auto'; music.volume = .7;
+let musicOn = false;
+function setMusic(on) {
+  musicOn = on; sound.setAttribute('aria-pressed', on);
+  if (on) music.play().catch(() => { if (musicOn && music.paused && !document.hidden) setMusic(false); }); else music.pause();
 }
-function dhol() {
-  const c = audio(); if (!c) return;
-  [[0, 95], [.18, 170], [.3, 170], [.46, 95]].forEach(([w, f]) => {
-    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + w;
-    o.frequency.setValueAtTime(f * 1.7, t); o.frequency.exponentialRampToValueAtTime(f, t + .06);
-    g.gain.setValueAtTime(.4, t); g.gain.exponentialRampToValueAtTime(.001, t + .24);
-    o.connect(g).connect(c.destination); o.start(t); o.stop(t + .26);
-  });
-}
-$('#sound').onclick = e => { muted = !muted; e.currentTarget.setAttribute('aria-pressed', !muted); if (!muted) bell(); };
-
-/* the sound button shows only over the mandap, so it never covers the text */
-const over = new Set(), watch = new IntersectionObserver(es => { es.forEach(e => over[e.isIntersecting ? 'add' : 'delete'](e.target)); $('#sound').hidden = !SOUND || !over.size; }, { threshold: .25 });
-watch.observe($('.hero'));
+sound.onclick = () => setMusic(!musicOn);
+document.addEventListener('visibilitychange', () => { if (document.hidden) music.pause(); else if (musicOn) setMusic(true); });
 
 /* ---- horizontal drag helper ---- */
 function drag(el, { start, move, end, tap }) {
@@ -72,7 +55,7 @@ function rest() { env.classList.remove('drag'); env.style.setProperty('--ry', '0
 let busy = false;
 async function openEnvelope() {
   if (busy) return; busy = true;
-  bell(); intro.classList.add('opening'); seal.classList.add('pop');
+  sound.hidden = false; setMusic(true); intro.classList.add('opening'); seal.classList.add('pop');
   await wait(350); env.classList.add('open');
   await wait(850); env.classList.add('rise');
   await wait(1500); intro.classList.add('gone'); main.inert = false; document.body.classList.remove('locked');
@@ -86,7 +69,6 @@ diyas.forEach((b, i) => { b.setAttribute('aria-pressed', 'false'); b.onclick = (
 function light(i) {
   const b = diyas[i], lit = b.classList.toggle('lit');
   b.setAttribute('aria-pressed', lit);
-  if (lit) bell([620, 740, 880][i], .12);
   const all = diyas.every(d => d.classList.contains('lit'));
   dispatchEvent(new CustomEvent('diya', { detail: { i, lit, all } }));
 }
@@ -137,7 +119,7 @@ $$('.cal').forEach(a => {
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.unobserve(e.target); e.target.classList.add(e.target.matches('li') ? 'on' : 'flip'); } }), { rootMargin: '0px 0px -18% 0px' });
 $$('.line li').forEach(l => seen.observe(l));
 $$('.day header').forEach(d => { seen.observe(d); d.onclick = e => { if (e.target.closest('a')) return; d.classList.remove('flip'); void d.offsetWidth; d.classList.add('flip'); }; });
-$$('.dhol').forEach(d => { d.onclick = () => { d.classList.remove('beat'); void d.offsetWidth; d.classList.add('beat'); dhol(); }; });
+$$('.dhol').forEach(d => { d.onclick = () => { d.classList.remove('beat'); void d.offsetWidth; d.classList.add('beat'); }; });
 
 /* ---- personal links for the family (#host) ---- */
 const words = 'શુભ વિવાહ, તા. ૨૭/૨૮/૨૯ જાન્યુઆરી ૨૦૨૭. આપને ભાવભર્યું આમંત્રણ:\n';
