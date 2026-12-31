@@ -45,7 +45,7 @@ $('#sound').onclick = e => { muted = !muted; e.currentTarget.setAttribute('aria-
 
 /* the sound button shows only over the mandap, so it never covers the text */
 const over = new Set(), watch = new IntersectionObserver(es => { es.forEach(e => over[e.isIntersecting ? 'add' : 'delete'](e.target)); $('#sound').hidden = !over.size; }, { threshold: .25 });
-watch.observe($('.hero')); watch.observe($('.closing'));
+watch.observe($('.hero'));
 
 /* ---- horizontal drag helper ---- */
 function drag(el, { start, move, end, tap }) {
@@ -78,21 +78,15 @@ async function openEnvelope() {
   dispatchEvent(new Event('envelope-open')); busy = false;
 }
 seal.onclick = openEnvelope;
-$('#replay').onclick = () => {
-  scrollTo({ top: 0, behavior: 'instant' }); main.inert = true; document.body.classList.add('locked');
-  env.classList.remove('open', 'rise'); seal.classList.remove('pop'); intro.classList.remove('gone', 'opening');
-  dispatchEvent(new Event('envelope-close')); seal.focus({ preventScroll: true });
-};
 
 /* ---- diyas: scene.js draws them, the names below are the real buttons ---- */
-const diyas = $$('.diya'), hint = $('#heroHint');
+const diyas = $$('.diya');
 diyas.forEach((b, i) => { b.setAttribute('aria-pressed', 'false'); b.onclick = () => light(i); });
 function light(i) {
   const b = diyas[i], lit = b.classList.toggle('lit');
   b.setAttribute('aria-pressed', lit);
   if (lit) bell([620, 740, 880][i], .12);
   const all = diyas.every(d => d.classList.contains('lit'));
-  if (all) hint.textContent = 'ત્રણેય મંગલ દીપ પ્રગટ્યા · કંકોત્રી વાંચવા નીચે જાઓ';
   dispatchEvent(new CustomEvent('diya', { detail: { i, lit, all } }));
 }
 window.INVITE = { calm, drag, light, diyas };
@@ -145,10 +139,9 @@ const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecti
 tags.forEach(t => { seen.observe(t); t.onpointerenter = t.onclick = () => swing(t); t.onanimationend = () => t.classList.remove('swing'); });
 $$('.dhol').forEach(d => { d.onclick = () => { d.classList.remove('beat'); void d.offsetWidth; d.classList.add('beat'); dhol(); }; });
 
-/* ---- share, and personal links for the family (#host) ---- */
+/* ---- personal links for the family (#host) ---- */
 const words = 'શુભ વિવાહ, તા. ૨૭/૨૮/૨૯ જાન્યુઆરી ૨૦૨૭. આપને ભાવભર્યું આમંત્રણ:\n';
 const whatsapp = url => open('https://wa.me/?text=' + encodeURIComponent(words + url), '_blank', 'noopener');
-$('#share').onclick = () => whatsapp(base);
 const host = $('#host'), hName = $('#hostName'), link = () => base + (hName.value.trim() ? '#to=' + encodeURIComponent(hName.value.trim()) : '');
 const upd = () => { $('#hostLink').textContent = link(); };
 hName.oninput = upd;

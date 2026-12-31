@@ -205,43 +205,42 @@ function place() { // names sit under their own lamps
 
 /* ---- interaction ---- */
 let yaw = -.42, vel = 0, grab = null, zoom = calm ? 1 : 0, zoomGoal = 0, party = 0, bright = 0;
-const hero = document.getElementById('hero'), closing = document.getElementById('closing');
-for (const el of [hero, closing]) {
+const hero = document.getElementById('hero');
+{
   let last = 0;
-  drag(el, {
+  drag(hero, {
     start: e => { grab = yaw; last = e.clientX; },
     move: (dx, dy, e) => { if (grab === null) return; hero.classList.add('drag'); yaw = grab + dx * .0085; vel = (e.clientX - last) * .0085; last = e.clientX; },
     end: () => { grab = null; hero.classList.remove('drag'); },
-    tap: e => { grab = null; if (el !== hero || e.target.closest('button')) return; const r = hero.getBoundingClientRect(); lamps.forEach((l, i) => { if (Math.hypot(e.clientX - r.left - l.sx, e.clientY - r.top - l.sy + 18) < 52) light(i); }); }
+    tap: e => { grab = null; if (e.target.closest('button')) return; const r = hero.getBoundingClientRect(); lamps.forEach((l, i) => { if (Math.hypot(e.clientX - r.left - l.sx, e.clientY - r.top - l.sy + 18) < 52) light(i); }); }
   });
 }
 addEventListener('diya', e => { const { i, lit, all } = e.detail; lamps[i].goal = lit ? 1 : 0; if (all) party = 1; kick(); });
 addEventListener('envelope-open', () => { zoomGoal = 1; kick(); });
-addEventListener('envelope-close', () => { zoomGoal = 0; kick(); });
 
 /* ---- draw loop: runs only while the mandap is on screen ---- */
 let raf = 0, prev = 0, time = 0, slow = 0, frames = 0;
-const visible = () => !document.hidden && (scrollY < H || closing.getBoundingClientRect().top < innerHeight);
+const visible = () => !document.hidden && scrollY < H;
 function kick() { if (!raf && visible()) { prev = performance.now(); raf = requestAnimationFrame(loop); } }
 function draw(dt) {
   time += dt;
-  const atEnd = scrollY > H, ends = lamps.reduce((s, l) => s + l.goal, 0) / 3;
+  const ends = lamps.reduce((s, l) => s + l.goal, 0) / 3;
   zoom += (zoomGoal - zoom) * Math.min(1, dt * 1.8); const z = smooth(Math.max(0, Math.min(1, zoom)));
   if (grab === null) { yaw += vel; vel *= Math.pow(.04, dt); if (!calm) yaw += dt * .06 * (z > .5 ? 1 : 0); }
   mandap.rotation.y = yaw;
-  cam.position.set(0, 3.9 + (1 - z) * 4, dist + (1 - z) * 9); cam.lookAt(0, lookY + (atEnd ? .3 : 0) - (1 - z) * 1.2, 0);
+  cam.position.set(0, 3.9 + (1 - z) * 4, dist + (1 - z) * 9); cam.lookAt(0, lookY - (1 - z) * 1.2, 0);
   const fl = Math.sin(time * 11) * .5 + Math.sin(time * 17.3) * .5;
   fireMat.uniforms.t.value = time; fireLight.intensity = 22 + fl * 5;
-  bright += ((atEnd ? 1 : ends) - bright) * Math.min(1, dt * 2);
+  bright += (ends - bright) * Math.min(1, dt * 2);
   bulbMat.opacity = .5 + bright * .5; bulbMat.size = .34 + bright * .2 + Math.sin(time * 2) * .02; hemi.intensity = 1.05 + bright * .75;
   lamps.forEach((l, i) => {
-    l.on += ((atEnd ? 1 : l.goal) - l.on) * Math.min(1, dt * 5); const w = 1 + Math.sin(time * 9 + i * 2) * .06 + Math.sin(time * 15 + i) * .04;
+    l.on += (l.goal - l.on) * Math.min(1, dt * 5); const w = 1 + Math.sin(time * 9 + i * 2) * .06 + Math.sin(time * 15 + i) * .04;
     l.f.visible = l.h.visible = l.on > .02; l.f.scale.set(.42 * l.on, .92 * l.on * w, 1); l.h.scale.setScalar(2.3 * l.on * w); l.h.material.opacity = .55 * l.on; l.L.intensity = 7 * l.on * w;
   });
   party = Math.max(0, party - dt / 7);
   ps.forEach((p, i) => {
     p.y -= p.v * dt * (1 + party * 2.2); p.a += dt * p.w; if (p.y < 0) { p.y = rnd(9.5, 11.5); p.x = rnd(-6, 6); }
-    O.position.set(p.x + Math.sin(p.a) * .5, p.y, p.z); O.rotation.set(p.a * 1.3, p.a, p.a * .7); O.scale.setScalar(p.s * (i < PN * .3 || atEnd ? 1 : Math.min(1, party * 4))); O.updateMatrix(); petals.setMatrixAt(i, O.matrix);
+    O.position.set(p.x + Math.sin(p.a) * .5, p.y, p.z); O.rotation.set(p.a * 1.3, p.a, p.a * .7); O.scale.setScalar(p.s * (i < PN * .3 ? 1 : Math.min(1, party * 4))); O.updateMatrix(); petals.setMatrixAt(i, O.matrix);
   });
   petals.instanceMatrix.needsUpdate = true;
   gl.render(scene, cam);

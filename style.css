@@ -29,8 +29,7 @@ main{position:relative}
 #intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,40px);padding:20px;color:var(--gold);text-align:center;background:radial-gradient(circle at 50% 50%,rgba(75,6,18,.25),rgba(43,4,17,.82));transition:opacity .9s,visibility .9s}
 #intro.gone{opacity:0;visibility:hidden;pointer-events:none}
 .invoke{font-weight:600;font-size:19px}
-.env-hint{font-weight:600;font-size:18px}
-#intro.opening .invoke,#intro.opening .env-hint{opacity:0;transition:opacity .4s}
+#intro.opening .invoke{opacity:0;transition:opacity .4s}
 .env-stage{perspective:1300px;width:min(88vw,520px)}
 .env{position:relative;aspect-ratio:3/2;transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .env.drag{transition:none;cursor:grabbing}
@@ -80,7 +79,6 @@ main{position:relative}
 .diya:nth-child(n+2) b:last-child{font-size:clamp(17px,4.5vw,28px)}
 .diya i{display:block;font-style:normal;font-weight:600;font-size:15px}
 .diya.lit{color:#ffd34d;text-shadow:0 0 18px rgba(255,150,20,.85)}
-.hero-hint{position:absolute;left:0;right:0;bottom:clamp(8px,1.6vh,18px);padding:0 14px;font-weight:600;font-size:clamp(14px,3.7vw,17px);color:#ffe9c2;pointer-events:none}
 
 /* ---------- invitation ---------- */
 .invite{background:var(--blush)}
@@ -158,18 +156,6 @@ main{position:relative}
 .dhol.beat{animation:beat .5s var(--ease)}
 @keyframes beat{0%,100%{transform:none}20%{transform:rotate(-9deg) scale(1.07)}55%{transform:rotate(7deg) scale(1.03)}}
 
-/* ---------- family ---------- */
-.family{background:var(--blush)}
-.fam{max-width:1180px;margin:auto}
-.fam ul{columns:3 250px;column-gap:36px;margin-top:14px}
-.fam li{break-inside:avoid;padding:7px 0;border-bottom:1px solid #f3cfc6;font-size:18px}
-.fam-row{display:grid;grid-template-columns:minmax(0,2.3fr) auto minmax(0,1fr);gap:clamp(24px,4vw,56px);max-width:1180px;margin:clamp(44px,6vw,80px) auto 0;align-items:start}
-.fam-row .fam{margin:0;width:100%}
-.fam-row .fam:first-child ul{columns:2 215px}
-.fam.foi ul{columns:1}
-.fam-row h2{font-size:clamp(30px,3.6vw,46px)}
-.lady{width:clamp(130px,15vw,190px);height:auto;color:var(--kumkum);align-self:center}
-
 /* ---------- venue ---------- */
 .venue{background:var(--white);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px);align-items:stretch;padding-left:max(5vw,18px,calc(50vw - 590px));padding-right:max(5vw,18px,calc(50vw - 590px))}
 .addr{font-weight:700;font-size:clamp(19px,2vw,23px);line-height:1.5;margin:8px 0 20px}
@@ -179,13 +165,6 @@ main{position:relative}
 .tels a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:var(--kumkum);text-underline-offset:4px}
 .map{min-height:380px;border-radius:22px;overflow:hidden;background:var(--haldi)}
 .map iframe{display:block;width:100%;height:100%;min-height:380px;border:0}
-
-/* ---------- closing ---------- */
-.closing{position:relative;height:100vh;height:100svh;min-height:600px;color:#ffe9cf;text-align:center;padding:clamp(40px,8vh,80px) max(5vw,18px) 32px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
-.closing>p:first-child{max-width:680px;font-weight:700;font-size:clamp(19px,2.4vw,25px);line-height:1.6;text-wrap:balance;text-shadow:0 1px 10px rgba(43,4,17,.8)}
-.closing .btns{justify-content:center}
-.btn.gold{background:var(--haldi);border-color:var(--haldi);color:var(--deep)}
-.closing .btn.line{border-color:var(--gold);color:#fff3d6;background:rgba(75,6,18,.6)}
 
 dialog{border:0;border-radius:20px;padding:26px;width:min(92vw,460px);color:var(--ink);background:var(--white)}
 dialog::backdrop{background:rgba(43,4,17,.75)}
@@ -197,9 +176,6 @@ dialog output{display:block;margin:12px 0;font-size:14px;overflow-wrap:anywhere;
 @media(max-width:860px){
   .invite-grid,.venue{grid-template-columns:minmax(0,1fr)}
   .invite-text{text-align:center}.invite-text h2 svg{margin-inline:auto}
-  .fam-row{grid-template-columns:minmax(0,1fr) auto}
-  .fam-row .fam:first-child{grid-column:1/-1}
-  .foi{order:1}.lady{order:2}
   .tahuko{grid-template-columns:1fr 1fr}
   .tahuko>div{grid-column:1/-1;grid-row:1}
   .dhol{width:min(38vw,190px)}
@@ -210,7 +186,6 @@ dialog output{display:block;margin:12px 0;font-size:14px;overflow-wrap:anywhere;
   .tags li{padding-inline:8px}
   .tags h4{font-size:21px}.tags p{font-size:16px}
   .day header{gap:14px}
-  .closing .btns{gap:8px;flex-wrap:nowrap}.closing .btn{padding:6px 13px;font-size:15px;white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
 /* hero words wait behind the envelope */
