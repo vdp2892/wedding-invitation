@@ -21,8 +21,9 @@ const guest = (() => { try { return new URLSearchParams(location.hash.slice(1)).
 if (guest) { document.body.classList.add('has-guest'); $$('.guest').forEach(e => e.textContent = guest); if (guest.length > 20) $('.env-to').classList.add('long'); }
 
 /* ---- sounds made in the browser: temple bell and dhol ---- */
+const SOUND = false; // change to true to bring back the sounds and the speaker button
 let ac, muted = false;
-const audio = () => { try { ac ??= new (window.AudioContext || webkitAudioContext)(); ac.resume(); } catch {} return !muted && ac; };
+const audio = () => { if (!SOUND) return false; try { ac ??= new (window.AudioContext || webkitAudioContext)(); ac.resume(); } catch {} return !muted && ac; };
 function bell(f = 620, vol = .16) {
   const c = audio(); if (!c) return;
   [[1, 1, 3.2], [2.01, .5, 2.2], [2.99, .32, 1.5], [4.17, .2, .9], [5.43, .12, .5]].forEach(([m, a, d]) => {
@@ -44,7 +45,7 @@ function dhol() {
 $('#sound').onclick = e => { muted = !muted; e.currentTarget.setAttribute('aria-pressed', !muted); if (!muted) bell(); };
 
 /* the sound button shows only over the mandap, so it never covers the text */
-const over = new Set(), watch = new IntersectionObserver(es => { es.forEach(e => over[e.isIntersecting ? 'add' : 'delete'](e.target)); $('#sound').hidden = !over.size; }, { threshold: .25 });
+const over = new Set(), watch = new IntersectionObserver(es => { es.forEach(e => over[e.isIntersecting ? 'add' : 'delete'](e.target)); $('#sound').hidden = !SOUND || !over.size; }, { threshold: .25 });
 watch.observe($('.hero'));
 
 /* ---- horizontal drag helper ---- */
