@@ -129,15 +129,14 @@ function tick() {
 }
 const timer = setInterval(tick, 1000); tick();
 
-/* ---- calendar links, swinging tags, dhol ---- */
+/* ---- calendar links, programme timeline, dhol ---- */
 $$('.cal').forEach(a => {
   a.target = '_blank'; a.rel = 'noopener';
   a.href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: a.dataset.title, dates: a.dataset.start + '/' + a.dataset.end, location: 'Vasna Kunpur, Mandal, Ahmedabad, Gujarat' });
 });
-const tags = $$('.tags li');
-const swing = t => { if (!t.classList.contains('swing')) t.classList.add('swing'); };
-const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.unobserve(e.target); setTimeout(swing, 90 * (tags.indexOf(e.target) % 4), e.target); } }), { threshold: .35 });
-tags.forEach(t => { seen.observe(t); t.onpointerenter = t.onclick = () => swing(t); t.onanimationend = () => t.classList.remove('swing'); });
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.unobserve(e.target); e.target.classList.add(e.target.matches('li') ? 'on' : 'flip'); } }), { rootMargin: '0px 0px -18% 0px' });
+$$('.line li').forEach(l => seen.observe(l));
+$$('.day header').forEach(d => { seen.observe(d); d.onclick = e => { if (e.target.closest('a')) return; d.classList.remove('flip'); void d.offsetWidth; d.classList.add('flip'); }; });
 $$('.dhol').forEach(d => { d.onclick = () => { d.classList.remove('beat'); void d.offsetWidth; d.classList.add('beat'); dhol(); }; });
 
 /* ---- personal links for the family (#host) ---- */
