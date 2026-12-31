@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<title>શુભ વિવાહ · પટેલ પરિવાર</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4b0612">
+<meta name="description" content="બાદલ સંગ તૃષા, ધ્રુવી સંગ મિતેષકુમાર, અંજલી સંગ અજયકુમાર. તા. ૨૭/૨૮/૨૯ જાન્યુઆરી ૨૦૨૭, વાસણા (કુણપુર).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="શુભ વિવાહ · ૨૭/૨૮/૨૯ જાન્યુઆરી ૨૦૨૭">
+<meta property="og:description" content="બાદલ સંગ તૃષા · ધ્રુવી સંગ મિતેષકુમાર · અંજલી સંગ અજયકુમાર. આપને ભાવભર્યું આમંત્રણ.">
+<meta property="og:url" content="https://vdp2892.github.io/wedding-invitation/">
+<meta property="og:image" content="https://vdp2892.github.io/wedding-invitation/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<!-- ============ ENVELOPE ============ -->
+<div id="intro" role="dialog" aria-label="લગ્ન કંકોત્રી">
+  <p class="invoke">॥ શ્રી ગણેશાય નમઃ ॥</p>
+  <div class="env-stage">
+    <div class="env" id="env">
+      <div class="env-back"></div>
+      <div class="env-card">
+        <svg data-art="shubh"></svg>
+        <span>૨૭ · ૨૮ · ૨૯ જાન્યુઆરી ૨૦૨૭</span>
+      </div>
+      <div class="env-front">
+        <p class="env-to">સ્નેહી શ્રી, <b class="guest">આપને સહ પરિવાર</b></p>
+      </div>
+      <div class="env-flap"><i></i></div>
+      <button class="seal" id="seal" type="button" aria-label="મહોર તોડીને કંકોત્રી ખોલો">
+        <svg data-art="ganesh"></svg>
+      </button>
+    </div>
+  </div>
+  <p class="env-hint">મહોરને અડો અને કંકોત્રી ખોલો</p>
+</div>
+
+<button class="sound" id="sound" type="button" aria-pressed="true" aria-label="અવાજ">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+
+<main id="main">
+
+<!-- ============ HERO: 3D mandap ============ -->
+<section class="hero" id="hero">
+  <header>
+    <h1><svg data-art="shubh" role="img" aria-label="શુભ વિવાહ"></svg></h1>
+    <p class="hero-date">તા. ૨૭/૨૮/૨૯ જાન્યુઆરી ૨૦૨૭</p>
+  </header>
+  <div class="diyas" id="diyas">
+    <button type="button" class="diya"><b>બાદલ</b><i>સંગ</i><b>તૃષા</b></button>
+    <button type="button" class="diya"><b>ધ્રુવી</b><i>સંગ</i><b>મિતેષકુમાર</b></button>
+    <button type="button" class="diya"><b>અંજલી</b><i>સંગ</i><b>અજયકુમાર</b></button>
+  </div>
+  <p class="hero-hint" id="heroHint" aria-live="polite">દીવાને અડીને પ્રગટાવો · મંડપ ફેરવવા બાજુ પર ખેંચો</p>
+</section>
+
+<!-- ============ INVITATION + THREE COUPLES ============ -->
+<section class="invite band" id="invite">
+  <div class="gods">
+    <figure><svg data-art="umiya"></svg><figcaption>॥ શ્રી ઉમિયામાતાય નમઃ ॥</figcaption></figure>
+    <figure><svg data-art="ganesh"></svg><figcaption>॥ શ્રી ગણેશાય નમઃ ॥</figcaption></figure>
+    <figure><svg data-art="krishna"></svg><figcaption>॥ શ્રી યોગેશ્વરો વિજ્ય તેત રામ ॥</figcaption></figure>
+  </div>
+  <div class="invite-grid">
+    <div class="invite-text">
+      <h2><svg data-art="mangal" role="img" aria-label="મંગલ પરિણય"></svg></h2>
+      <p class="to">સ્નેહી શ્રી<span class="guest-only">, <b class="guest"></b></span></p>
+      <p>સહર્ષ ખુશાલી સાથે જણાવવાનું કે અમારા કુળદેવી શ્રી ઉમિયા માતાજી તથા શ્રી યોગેશ્વર ભગવાન તથા શ્રી ઓલીયાપીર દાદાની અસીમ કૃપાથી <strong>વાસણા નિવાસી એરવાડીયા પરિવારના અ.સૌ. પારૂલબેન રમેશભાઈ પટેલ ના સુપુત્ર ચિ. બાદલ તથા સુપુત્રી ચિ. ધ્રુવી તથા અ.સૌ. પુજાબેન નિરવભાઈ પટેલ ની સુપુત્રી ચિ. અંજલીબેન ના શુભ લગ્ન.</strong></p>
+    </div>
+
+    <div class="couples">
+      <div class="prism-stage" id="prismStage">
+        <div class="prism" id="prism">
+          <article class="face">
+            <h3>ચિ. બાદલ</h3><svg data-art="hands"></svg><p class="na">ના શુભ લગ્ન</p><h3>ચિ. તૃષા</h3>
+            <p class="from">વણોદ નિવાસી (હાલ કડી)</p>
+            <p>અ.સૌ. વિપુલાબેન તથા શ્રી અનિલભાઈ પરસોત્તમભાઈ (શાખે પટણી) ની સુપુત્રી સાથે</p>
+            <p class="when">સંવત ૨૦૮૩ને પોષ વદ ૬ ને ગુરૂવાર<br><b>તા. ૨૮/૦૧/૨૦૨૭</b></p>
+          </article>
+          <article class="face">
+            <h3>ચિ. ધ્રુવી</h3><svg data-art="hands"></svg><p class="na">ના શુભ લગ્ન</p><h3>ચિ. મિતેષકુમાર</h3>
+            <p class="from">ડેડાણા નિવાસી</p>
+            <p>અ.સૌ. રમીલાબેન તથા શ્રી રમેશભાઈ સોમાભાઈ (શાખે ઝોટાણીયા) ના સુપુત્ર સાથે</p>
+            <p class="when">સંવત ૨૦૮૩ને પોષ વદ ૭ ને શુક્રવાર<br><b>તા. ૨૯/૦૧/૨૦૨૭</b></p>
+          </article>
+          <article class="face">
+            <h3>ચિ. અંજલી</h3><svg data-art="hands"></svg><p class="na">ના શુભ લગ્ન</p><h3>ચિ. અજયકુમાર</h3>
+            <p class="from">નાનાઉભડા નિવાસી</p>
+            <p>અ.સૌ. ભગવતીબેન તથા શ્રી પ્રવિણભાઈ હરગોવનભાઈ (શાખે વીઠલાપરા) ના સુપુત્ર સાથે</p>
+            <p class="when">સંવત ૨૦૮૩ને પોષ વદ ૭ ને શુક્રવાર<br><b>તા. ૨૯/૦૧/૨૦૨૭</b></p>
+          </article>
+        </div>
+      </div>
+      <div class="prism-nav" id="prismNav" role="group" aria-label="નવદંપતી પસંદ કરો">
+        <button type="button">બાદલ<br>તૃષા</button>
+        <button type="button">ધ્રુવી<br>મિતેષકુમાર</button>
+        <button type="button">અંજલી<br>અજયકુમાર</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COUNTDOWN ============ -->
+<section class="count band" aria-label="કેટલો સમય બાકી">
+  <h2 id="cdTitle">શુભ પ્રસંગ આવી રહ્યો છે</h2>
+  <div class="cd" id="cd">
+    <div><b data-u="d">૦</b><span>દિવસ</span></div>
+    <div><b data-u="h">૦</b><span>કલાક</span></div>
+    <div><b data-u="m">૦</b><span>મિનિટ</span></div>
+    <div><b data-u="s">૦</b><span>સેકન્ડ</span></div>
+  </div>
+  <p id="cdNext"></p>
+</section>
+
+<!-- ============ PROGRAMME ============ -->
+<section class="events band" id="events">
+  <h2>માંગલિક પ્રસંગો</h2>
+
+  <div class="day">
+    <header><b class="num">૨૭</b><div><h3>બુધવાર, જાન્યુઆરી ૨૦૨૭</h3><p>સંવત ૨૦૮૩ ના પોષ વદ ૫, વાસણા મુકામે</p>
+      <a class="cal" data-start="20270127T014500Z" data-end="20270127T183000Z" data-title="માંગલિક પ્રસંગો, વાસણા">કેલેન્ડરમાં ઉમેરો</a></div></header>
+    <ul class="tags">
+      <li><h4>ગણેશ સ્થાપન</h4><p>સવારે ૦૭:૧૫ કલાકે</p></li>
+      <li><h4>મંડપ મુહૂર્ત</h4><p>સવારે ૦૭:૩૦ કલાકે</p></li>
+      <li><h4>ગ્રહ શાંતિ હવન</h4><p>સવારે ૦૮:૦૦ કલાકે</p></li>
+      <li><h4>ભોજન સમારંભ</h4><p>બપોરે ૧૧:૦૦ કલાકે</p></li>
+      <li class="wide"><h4>રૂડા મામેરા શોભાવશે</h4><p>બપોરે ૦૨:૦૦ કલાકે</p>
+        <div class="mama"><p><b>દલોદ</b>ચેતનમામા, દિનેશમામા</p><p><b>નાયકપુર</b>ગૌતમમામા</p></div></li>
+      <li><h4>ગોત્રીજો</h4><p>બપોરે ૦૩:૩૦ કલાકે</p></li>
+      <li><h4>વરઘોડો</h4><p>સાંજે ૦૯:૦૦ કલાકે</p></li>
+      <li><h4>રાસ ગરબા</h4><p>રાત્રે ૧૦:૦૦ કલાકે</p></li>
+    </ul>
+  </div>
+
+  <div class="day">
+    <header><b class="num">૨૮</b><div><h3>ગુરૂવાર, જાન્યુઆરી ૨૦૨૭</h3><p>ચિ. બાદલ સંગ ચિ. તૃષા</p>
+      <a class="cal" data-start="20270128T033000Z" data-end="20270128T093000Z" data-title="બાદલ સંગ તૃષા, શુભ લગ્ન">કેલેન્ડરમાં ઉમેરો</a></div></header>
+    <ul class="tags">
+      <li><h4>જાન પ્રસ્થાન</h4><p>સવારે ૦૯:૦૦ કલાકે</p><p class="sub">વાસણા (કુણપુર) થી કડી</p></li>
+      <li class="main"><svg data-art="hands"></svg><h4>હસ્ત મેળાપ</h4><p>બપોરે ૧૨:૩૦ કલાકે</p><p class="sub">બાદલ</p></li>
+    </ul>
+  </div>
+
+  <div class="day">
+    <header><b class="num">૨૯</b><div><h3>શુક્રવાર, જાન્યુઆરી ૨૦૨૭</h3><p>ધ્રુવીબેન તથા અંજલીબેન</p>
+      <a class="cal" data-start="20270129T013000Z" data-end="20270129T100000Z" data-title="ધ્રુવી તથા અંજલી, શુભ લગ્ન">કેલેન્ડરમાં ઉમેરો</a></div></header>
+    <ul class="tags">
+      <li><h4>જાન આગમન</h4><p>સવારે ૦૭:૦૦ કલાકે</p></li>
+      <li class="main"><svg data-art="hands"></svg><h4>હસ્ત મેળાપ</h4><p>સવારે ૦૯:૦૦ કલાકે</p></li>
+      <li><h4>કન્યા વિદાય</h4><p>બપોરે ૦૨:૩૦ કલાકે</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TAHUKO ============ -->
+<section class="tahuko band">
+  <button type="button" class="dhol" aria-label="ઢોલ વગાડો"><svg data-art="dhol"></svg></button>
+  <div>
+    <h2>ટહુકો</h2>
+    <p class="poem">વરઘોડે ચડ્યા છે મારા ભાઈ હાથમાં ગજરો ને કટાર લઈ,<br>લગ્નએ બેઠી સે અમારી બહેનો હાથમાં વરમાળા લઈ,<br>તો સૌ સબંધીઓ ચોક્કસ પધારજો મારા ભાઈ ને દીદી ના લદનમાં.</p>
+    <p class="kids">હેતાર્થ, હેતવી, નીત્યા, વૈદિક, ઝીલુ, ક્રીષુ, મીરા, વિશ્વમ, દક્ષ, દર્શ, નીરવા</p>
+  </div>
+  <button type="button" class="dhol flip" aria-label="ઢોલ વગાડો"><svg data-art="dhol"></svg></button>
+</section>
+
+<!-- ============ FAMILY ============ -->
+<section class="family band" id="family">
+  <div class="fam">
+    <h2>લિ. સ્નેહાધિન</h2>
+    <ul>
+      <li>શ્રી હરિભાઈ લાલજીદાસ પટેલ</li><li>સ્વ. ચંદુભાઈ લાલજીદાસ પટેલ</li><li>શ્રી બાબુભાઈ લાલજીદાસ પટેલ</li><li>શ્રી ચીનુભાઈ લાલજીદાસ પટેલ</li><li>શ્રી ભરતભાઈ ચંદુભાઈ પટેલ</li><li>શ્રી મૌલિકભાઈ ચંદુભાઈ પટેલ</li><li>શ્રી પ્રતિકભાઈ બાબુભાઈ પટેલ</li><li>શ્રી કૌશિકભાઈ ચીનુભાઈ પટેલ</li>
+      <li>શ્રી રમેશભાઈ હરિભાઈ પટેલ</li><li>શ્રી ગુણવંતભાઈ મણીલાલ પટેલ</li><li>શ્રી મનુભાઈ મણીલાલ પટેલ</li><li>શ્રી માદેવભાઈ મણીલાલ પટેલ</li><li>શ્રી નરેન્દ્રભાઈ જયંતીભાઈ પટેલ</li><li>શ્રી નવિનભાઈ જયંતીભાઈ પટેલ</li><li>શ્રી સૌરીનભાઈ રઘુભાઈ પટેલ</li><li>શ્રી મીહીરભાઈ રઘુભાઈ પટેલ</li>
+      <li>શ્રી નિરવભાઈ હરિભાઈ પટેલ</li><li>શ્રી શીવમભાઈ ભરતભાઈ પટેલ</li><li>શ્રી યુગભાઈ મૌલિકભાઈ પટેલ</li><li>શ્રી કેવનભાઈ પ્રતિકભાઈ પટેલ</li><li>શ્રી ભુવનભાઈ સૌરીનભાઈ પટેલ</li><li>શ્રી વૈદીકભાઈ કૌશિકભાઈ પટેલ</li><li>શ્રી હેતાર્થભાઈ નિરવભાઈ</li>
+    </ul>
+  </div>
+  <div class="fam-row">
+    <div class="fam">
+      <h2>દર્શનાભિલાષી</h2>
+      <ul>
+        <li>પટેલ વર્ષાબેન હરિભાઈ</li>
+        <li>ગં.સ્વ. રમીલાબેન ચંદુભાઈ પટેલ</li><li>ગં.સ્વ. જયશ્રીબા રઘુભાઈ પટેલ</li><li>ગં.સ્વ. ગોદાવરીબેન જયંતીભાઈ પટેલ</li><li>અ.સૌ. સુસીલાબેન ગુણવંતભાઈ પટેલ</li><li>અ.સૌ. ભાનુબેન મનુભાઈ પટેલ</li><li>અ.સૌ. ભગવતીબેન માદેવભાઈ પટેલ</li><li>અ.સૌ. મનિષાબેન સૌરીનભાઈ પટેલ</li>
+        <li>અ.સૌ. કૈલાશબેન બાબુભાઈ પટેલ</li><li>અ.સૌ. કંચનબેન ચીનુભાઈ પટેલ</li><li>અ.સૌ. બીન્દુબેન ભરતભાઈ પટેલ</li><li>અ.સૌ. દિપાબેન મૌલિકભાઈ પટેલ</li><li>અ.સૌ. નીતાબેન પ્રતિકભાઈ પટેલ</li><li>અ.સૌ. જલ્પાબેન કૌશિકભાઈ પટેલ</li><li>અ.સૌ. નાદિયાબેન મીહીરભાઈ પટેલ</li><li>કુમારી પ્રિયા નિરવભાઈ પટેલ</li>
+      </ul>
+    </div>
+    <svg class="lady" data-art="lady"></svg>
+    <div class="fam foi">
+      <h2>ફોઈબાઓ</h2>
+      <ul><li>લાભુબા</li><li>રાધીકાબેન</li><li>ક્રિષ્નાબેન</li><li>રૂપલબેન</li><li>સેજલબેન</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VENUE + HOSTS ============ -->
+<section class="venue band" id="venue">
+  <div class="venue-text">
+    <h2>અવસરનું આગણું</h2>
+    <p class="addr">મું. વાસણા (કુણપુર), તા. માંડલ, જી. અમદાવાદ</p>
+    <p class="btns">
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Vasna+Kunpur+Mandal+Ahmedabad+Gujarat">રસ્તો જુઓ</a>
+      <a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Vasna+Kunpur+Mandal+Ahmedabad+Gujarat">નકશામાં ખોલો</a>
+    </p>
+    <h3>નિમંત્રક</h3>
+    <ul class="hosts">
+      <li>શ્રી હરિભાઈ લાલજીદાસ પટેલ<br>અ.સૌ. વર્ષાબેન હરિભાઈ પટેલ</li>
+      <li>શ્રી રમેશભાઈ હરિભાઈ પટેલ<br>અ.સૌ. પારૂલબેન રમેશભાઈ પટેલ</li>
+      <li>શ્રી નિરવભાઈ હરિભાઈ પટેલ<br>અ.સૌ. પુજાબેન નિરવભાઈ પટેલ</li>
+    </ul>
+    <p class="tels">મો. <a href="tel:+919724123164">૯૭૨૪૧૨૩૧૬૪</a> <a href="tel:+919724300454">૯૭૨૪૩૦૦૪૫૪</a> <a href="tel:+919898302613">૯૮૯૮૩૦૨૬૧૩</a></p>
+  </div>
+  <div class="map"><iframe title="વાસણા (કુણપુર) નો નકશો" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=Vasna+Kunpur+Mandal+Ahmedabad+Gujarat&z=12&hl=gu&output=embed"></iframe></div>
+</section>
+
+<!-- ============ CLOSING: the mandap returns ============ -->
+<footer class="closing" id="closing">
+  <p>તો આ શુભ પ્રસંગે પ્રભુતામાં પગલા પડતા નવદંપતીઓને આશીર્વાદ આપવા સહ પરિવાર પધારી શોભામાં અભિવૃધ્ધિ કરશોજી.</p>
+  <p class="btns">
+    <button class="btn gold" id="share" type="button">વોટ્સએપ પર મોકલો</button>
+    <button class="btn line" id="replay" type="button">કંકોત્રી ફરી ખોલો</button>
+  </p>
+</footer>
+</main>
+
+<!-- ============ For the family only: open the site with #host at the end ============ -->
+<dialog id="host">
+  <form method="dialog">
+    <h2>મહેમાનના નામ સાથે લિંક</h2>
+    <label for="hostName">મહેમાનનું નામ</label>
+    <input id="hostName" type="text" maxlength="60" autocomplete="off" placeholder="દા.ત. મહેશભાઈ પટેલ">
+    <output id="hostLink" for="hostName"></output>
+    <p class="btns">
+      <button class="btn" id="hostSend" type="button">વોટ્સએપ</button>
+      <button class="btn line" id="hostCopy" type="button">લિંક કોપી કરો</button>
+      <button class="btn line" value="close">બંધ કરો</button>
+    </p>
+  </form>
+</dialog>
+
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
