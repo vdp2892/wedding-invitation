@@ -134,7 +134,7 @@ main{position:relative}
 .day header p{font-size:17px;line-height:1.5;margin-top:4px;text-wrap:balance}
 .cal{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:4px 18px;border:2px solid var(--haldi);border-radius:999px;color:var(--haldi);font-weight:600;font-size:16px;text-decoration:none;transition:background .3s,color .3s}
 .cal:hover{background:var(--haldi);color:var(--kumkum)}
-.line{padding:22px clamp(18px,3vw,38px);display:flex;flex-direction:column;justify-content:center}
+ul.line{padding:22px clamp(18px,3vw,38px);display:flex;flex-direction:column;justify-content:center}
 .line li{position:relative;display:grid;grid-template-columns:172px 34px minmax(0,1fr);column-gap:18px;align-items:center;padding:12px 0}
 .line li::before,.line li::after{content:"";position:absolute;left:206px;width:2px;background:#f3cfc6;top:0;bottom:0}
 .line li::after{background:var(--mari);transform:scaleY(0);transform-origin:50% 0;transition:transform .7s var(--ease)}
@@ -166,15 +166,15 @@ main{position:relative}
 @keyframes beat{0%,100%{transform:none}20%{transform:rotate(-9deg) scale(1.07)}55%{transform:rotate(7deg) scale(1.03)}}
 
 /* ---------- venue ---------- */
-.venue{background:var(--white);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center;padding-left:max(5vw,18px,calc(50vw - 590px));padding-right:max(5vw,18px,calc(50vw - 590px))}
+.venue{background:var(--white);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,3.4vw,44px);padding-left:max(5vw,18px,calc(50vw - 590px));padding-right:max(5vw,18px,calc(50vw - 590px))}
 .addr{font-weight:700;font-size:clamp(19px,2vw,23px);line-height:1.5;margin:8px 0 20px}
+.venue-text .btns{margin:0}
 .venue h3{font-size:26px;font-weight:800;color:var(--kumkum)}
-.inviters{grid-column:1/-1}
 .hosts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
 .hosts li{padding:9px 0;border-bottom:1px solid #f3cfc6;line-height:1.5}
 .tels{margin-top:16px;font-weight:700;font-size:19px}
 .tels a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:var(--kumkum);text-underline-offset:4px}
-.map{position:relative;height:400px;border-radius:22px;overflow:hidden;background:#e8e6df}
+.map{position:relative;height:460px;border-radius:22px;overflow:hidden;background:#e8e6df}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 dialog{border:0;border-radius:20px;padding:26px;width:min(92vw,460px);color:var(--ink);background:var(--white)}
@@ -187,7 +187,7 @@ dialog output{display:block;margin:12px 0;font-size:14px;overflow-wrap:anywhere;
 @media(max-width:860px){
   .day{grid-template-columns:minmax(0,1fr);border-radius:20px}
   .day header{padding:20px 18px 22px}
-  .invite-grid,.venue,.hosts{grid-template-columns:minmax(0,1fr)}
+  .invite-grid,.hosts{grid-template-columns:minmax(0,1fr)}
   .map{height:360px}
   .invite-text{text-align:center}.invite-text h2 svg{margin-inline:auto}
   .tahuko{grid-template-columns:1fr 1fr}
@@ -195,7 +195,7 @@ dialog output{display:block;margin:12px 0;font-size:14px;overflow-wrap:anywhere;
   .dhol{width:min(38vw,190px)}
 }
 @media(max-width:560px){
-  .line{padding:14px 16px}
+  ul.line{padding:14px 16px}
   .line li{grid-template-columns:34px minmax(0,1fr);column-gap:14px;padding:10px 0}
   .line li::before,.line li::after{left:16px}
   .fl{grid-column:1;grid-row:1/3}
